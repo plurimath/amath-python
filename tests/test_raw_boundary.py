@@ -16,11 +16,11 @@ class RawBoundaryTests(unittest.TestCase):
                 else:
                     with self.assertRaises(stage.ParseError) as failure:
                         stage.parse_raw(case["input"], decimal=case.get("decimal", "."))
-                    expected = case.get("native_error", case)
-                    self.assertEqual(failure.exception.byte_offset, expected["byte_offset"])
-                    self.assertEqual(failure.exception.char_offset, expected["char_offset"])
-                    if "native_error" in case:
-                        self.assertNotEqual(failure.exception.byte_offset, case["byte_offset"])
+                    # The engine reports the Ruby producer's position (the
+                    # old ctypes pipeline's farthest-failure reporter sat one
+                    # byte past it; that divergence is gone with PyO3).
+                    self.assertEqual(failure.exception.byte_offset, case["byte_offset"])
+                    self.assertEqual(failure.exception.char_offset, case["char_offset"])
 
     def test_raw_argument_boundary(self):
         with self.assertRaises(TypeError): stage.parse_raw(None)

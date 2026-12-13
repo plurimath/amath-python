@@ -291,23 +291,13 @@
     "input": "a/",
     "ok": false,
     "char_offset": 1,
-    "byte_offset": 1,
-    "native_error": {
-      "byte_offset": 2,
-      "char_offset": 2,
-      "reason": "native farthest-failure reporter differs from Ruby terminal-leaf reporter"
-    }
+    "byte_offset": 1
   },
   {
     "input": "α a/",
     "ok": false,
     "char_offset": 3,
-    "byte_offset": 4,
-    "native_error": {
-      "byte_offset": 5,
-      "char_offset": 4,
-      "reason": "native farthest-failure reporter differs from Ruby terminal-leaf reporter"
-    }
+    "byte_offset": 4
   },
   {
     "input": "1,2+3",
