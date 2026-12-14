@@ -13,7 +13,7 @@
   "boundary": "the legacy raw tree with slice wires (legacy_tree) and the portable model codec, both produced by the pinned engine",
   "engine": {
     "repository": "https://github.com/plurimath/amath-rs",
-    "revision": "fe36679c44b930cc390303d2b8b77d96ce2033dc",
+    "revision": "caf5a346314b6508159555b87b1d526a1fa65852",
     "binding": "PyO3 extension module amath._amath_native (python-extension feature)"
   }
 }
